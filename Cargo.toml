@@ -12,7 +12,8 @@ tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
 version = "0.9.1"
 default-features = false
 features = [
-    "runtime-tokio-rustls",
+    "runtime-tokio",
+    "tls-rustls",
     "macros",
     "uuid",
     "chrono",
