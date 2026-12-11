@@ -8,6 +8,7 @@ actix-web = "4.19.0"
 chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
 config = "0.15.27"
 env_logger = "0.11.13"
+log = "0.4.35"
 serde = { version = "1.0.229", features = ["derive"] }
 tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
 uuid = { version = "1.29.3", features = ["v4"] }
