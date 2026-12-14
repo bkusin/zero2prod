@@ -6,10 +6,14 @@ use sqlx::PgPool;
 use tracing::subscriber::set_global_default;
 use tracing_subscriber::{layer::SubscriberExt, EnvFilter, Registry};
 use tracing_bunyan_formatter::{BunyanFormattingLayer, JsonStorageLayer};
+use tracing_log::LogTracer;
 
 
 #[tokio::main]
 async fn main() -> Result<(), std::io::Error> {
+
+    // redirect events from 'log' to our subscriber
+    LogTracer::init().expect("Failed to set logger");
 
     let env_filter = EnvFilter::try_from_default_env()
         .unwrap_or_else(|_| EnvFilter::new("info"));
