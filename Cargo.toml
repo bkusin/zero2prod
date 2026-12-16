@@ -7,6 +7,7 @@ edition = "2024"
 actix-web = "4.19.0"
 chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
 config = "0.15.27"
+secrecy = { version = "0.10.3", features = ["serde"] }
 serde = { version = "1.0.229", features = ["derive"] }
 tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
 tracing = { version = "0.1.44", features = ["log"] }

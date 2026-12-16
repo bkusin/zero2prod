@@ -4,6 +4,7 @@ use sqlx::{Connection, PgConnection, PgPool};
 use zero2prod::configuration::{get_configuration, DatabaseSettings};
 use zero2prod::telemetry::{get_subscriber, init_subscriber};
 use std::sync::LazyLock;
+use secrecy::{SecretString, ExposeSecret};
 
 static TRACING: LazyLock<()> = LazyLock::new(|| {
     let default_filter_level = "info".to_string();
@@ -50,11 +51,11 @@ pub async fn configure_database(config: &DatabaseSettings) -> PgPool {
     let maintenance_settings = DatabaseSettings{
         database_name: "postgres".to_string(),
         username: "postgres".to_string(),
-        password: "password".to_string(),
+        password: SecretString::from("password"),
         ..config.clone()
     };
 
-    let mut connection = PgConnection::connect(&maintenance_settings.connection_string())
+    let mut connection = PgConnection::connect(&maintenance_settings.connection_string().expose_secret())
     .await
     .expect("Failed to connect to Postgres");
 
@@ -67,7 +68,7 @@ pub async fn configure_database(config: &DatabaseSettings) -> PgPool {
     .expect("Failed to create database.");
 
     // migrate
-    let connection_pool = PgPool::connect(&config.connection_string())
+    let connection_pool = PgPool::connect(&config.connection_string().expose_secret())
         .await
         .expect("Failed to connect to Postgres.");
 
